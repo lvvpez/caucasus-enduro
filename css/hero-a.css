@@ -1,0 +1,39 @@
+/* Ouverture A « Cinema » : le mot sort de derrière la crête. Photo et premier plan ont exactement le même cadre. */
+.h-a{--cx:44px}
+.ha{--r:2.288;--h:clamp(540px,calc(100svh - var(--cx) - 92px),1200px);--pw:max(100vw,calc(var(--h)*var(--r)));--ph:calc(var(--pw)/var(--r));position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:var(--h);overflow:hidden;isolation:isolate;background:#0b4fae;color:#fff}
+.ha-c{position:absolute;left:50%;top:50%;width:var(--pw);height:var(--ph);transform:translate(-50%,-50%);max-width:none}
+.ha-c img{width:100%;height:100%;max-width:none}
+.ha-v{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,#5a92e8,#a5c5f6 46%,#fff 82%);mix-blend-mode:multiply}
+.ha-te{z-index:3}
+.ha::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:3;background:linear-gradient(to top,rgba(13,24,8,.8),rgba(13,24,8,.5) 48%,rgba(13,24,8,0))}
+.ha h1{position:static}
+.ha-m{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:calc(50% - var(--ph)*.105)}
+.ha-pt{display:block;margin:0 0 .5em .12em;font-weight:760;font-stretch:112%;font-size:clamp(1.3rem,2.7vw,2.9rem);line-height:1;letter-spacing:-.015em}
+.ha-g{display:flex;justify-content:space-between;font-weight:900;font-stretch:125%;font-size:calc((100vw - 2*var(--m))/6.47);line-height:.7;letter-spacing:0;will-change:transform}
+.ha-g i{display:block;font-style:normal}
+.ha-h,.ha-b{position:relative;z-index:4;margin-inline:var(--m)}
+.ha-h{display:block;font-weight:740;font-stretch:112%;font-size:clamp(1.3rem,1rem + 1.1vw,2rem);line-height:1.12;letter-spacing:-.014em}
+.ha-b{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 48px;padding-block:10px clamp(20px,3.2vh,34px)}
+.ha-b p{max-width:62ch;line-height:1.5}
+.ha-b>div{display:flex;flex-wrap:wrap;gap:12px;flex:none}
+@keyframes ha-monte{from{transform:translateY(var(--dep))}to{transform:none}}
+@keyframes ha-monte2{from{transform:translateY(var(--dep))}to{transform:none}}
+.ha{--dep:max(24vw,190px)}
+.js .ha-g i{animation:ha-monte 1.2s cubic-bezier(.16,.9,.24,1) 2.4s both}
+.js .ha.go .ha-g i{animation:ha-monte2 1.25s cubic-bezier(.16,.9,.24,1) calc(var(--i)*55ms) both}
+@media (max-aspect-ratio:4/5){
+ .ha{--r:.6403;--hi:max(min(390px,100vw),calc(100svh - var(--cx) - 318px));--pw:max(100vw,calc(var(--hi)*var(--r)));height:auto;padding-top:calc(var(--hi) - 6px);background:#121c0b}
+ .ha-c{top:calc(var(--hi) - var(--ph));transform:translateX(-50%)}
+ .ha-v{height:var(--hi);inset:0 0 auto}
+ .ha-m{bottom:auto;top:calc(var(--hi) - var(--ph)*.2834 - (100vw - 2*var(--m))/6.47*.35);transform:translateY(-100%)}
+ .ha::after{inset:0 0 auto;top:calc(var(--hi) - var(--ph)*.15);height:calc(var(--ph)*.15 + 1px);background:linear-gradient(to top,#121c0b,rgba(18,28,11,.55) 50%,rgba(18,28,11,0))}
+ .ha-pt{font-size:clamp(1.5rem,6.8vw,3.4rem);margin-bottom:.5em}
+ .ha-h{font-size:clamp(1.4rem,5.9vw,2.6rem)}
+ :lang(de) .ha-h{font-size:clamp(1.15rem,5.9vw,2.6rem);font-stretch:112%;hyphens:manual}
+ .ha-b{flex-direction:column-reverse;align-items:stretch;gap:14px;padding-block:14px 26px}
+ .ha-b p{font-size:16.5px;line-height:1.45}
+ .ha-b>div .b{flex:1 1 40%;padding-inline:12px}
+}
+/* Petite fenêtre en largeur : le paragraphe passerait sur les pilotes. */
+@media (min-aspect-ratio:4/5) and (max-width:900px){.ha-b p{display:none}.ha-b{justify-content:flex-start}}
+@media (max-width:760px){.h-a{--cx:69px}}

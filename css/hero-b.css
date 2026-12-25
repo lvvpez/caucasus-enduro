@@ -1,0 +1,47 @@
+/* Ouverture B « Magazine » : le titre du magazine passe derrière la crête et la pilote. */
+.h-b{--cx:44px}
+.h-b .tt-ph:not(.pl){color:var(--encre)}
+.hb{--r:1.33333;--bas:.06;--h:clamp(600px,calc(100svh - var(--cx)),1500px);--pw:max(100vw,calc(var(--h)*1.42));--ph:calc(var(--pw)/var(--r));--ht:136px;--cr:.52;--cap:min(13.9vw,calc(var(--h) - var(--ph)*(var(--cr) - var(--bas)) - var(--ht)));position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:var(--h);padding-bottom:clamp(20px,3.6vh,36px);overflow:hidden;isolation:isolate;background:#dfe4e6;color:#fff}
+.hb-c{position:absolute;left:calc(50% - (var(--pw) - 100vw)*var(--sx,0));bottom:calc(var(--ph)*-1*var(--bas));width:var(--pw);height:var(--ph);transform:translateX(-50%);max-width:none}
+.hb-c img{width:100%;height:100%;max-width:none}
+.hb-te{z-index:3}
+.hb::after{content:"";position:absolute;inset:auto 0 0;height:62%;z-index:3;background:linear-gradient(80deg,rgba(10,24,8,.78),rgba(10,24,8,.5) 34%,rgba(10,24,8,0) 60%);-webkit-mask:linear-gradient(to top,#000 60%,transparent);mask:linear-gradient(to top,#000 60%,transparent)}
+.hb-l{position:absolute;z-index:4;top:calc(var(--tt) + 2px);left:var(--m);right:var(--m);display:flex;justify-content:space-between;gap:24px;padding-block:9px;border-block:1.5px solid var(--encre);color:var(--encre);font-weight:640;font-size:15.5px;line-height:1.3}
+.hb-g{position:absolute;z-index:2;left:calc(var(--m) - .05em);bottom:calc(var(--ph)*(var(--cr) - var(--bas)));color:var(--encre);font-weight:900;font-stretch:125%;font-size:calc(var(--cap)/.686);line-height:.7;letter-spacing:-.035em;white-space:nowrap;-webkit-mask:linear-gradient(to bottom,#000 66%,rgba(0,0,0,.62) 82%,transparent 99%);mask:linear-gradient(to bottom,#000 66%,rgba(0,0,0,.62) 82%,transparent 99%);will-change:transform}
+.hb-s,.hb-u,.hb-a{position:relative;z-index:4;margin-inline:var(--m)}
+.hb-s{display:block;max-width:min(54vw,820px);font-weight:740;font-stretch:112%;font-size:clamp(1.5rem,2.5vw,2.7rem);line-height:1.08;letter-spacing:-.018em}
+.hb-u{margin-top:clamp(14px,2.6vh,28px);width:min(50vw,620px)}
+.hb-u li+li{margin-top:clamp(6px,1.3vh,14px)}
+.hb-u a{display:block;text-decoration:none}
+.hb-u b{display:block;font-weight:720;font-stretch:108%;font-size:clamp(1.1rem,1.45vw,1.5rem);line-height:1.2;letter-spacing:-.01em}
+.hb-u a:hover b{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:3px}
+.hb-u span{font-size:16px;line-height:1.4}
+.hb-a{display:flex;gap:12px;margin-top:clamp(14px,2.8vh,28px)}
+@media (min-aspect-ratio:17/10){.hb{--bas:.1}}
+@media (min-aspect-ratio:19/10){.hb{--bas:.13}}
+/* Petit portable : la hauteur visible tombe à 600 px. Le filet laisse sa place au titre. */
+@media (min-aspect-ratio:19/10) and (max-height:760px){.hb{--h:clamp(540px,calc(100svh - var(--cx)),1500px);--ht:90px;--cr:.54;--bas:.15}.hb-l{display:none}}
+/* Fenêtre presque carrée : la photo se décale pour garder la moto entière, le titre remonte au-dessus de la bosse. */
+@media (min-aspect-ratio:43/50) and (max-aspect-ratio:5/4){.hb{--sx:.3;--cr:.56}}
+@media (min-aspect-ratio:43/50) and (max-width:900px){.hb-u{display:none}}
+@keyframes hb-pose{from{transform:translateY(9%);opacity:0}to{transform:none;opacity:1}}
+@keyframes hb-ligne{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.js .hb-s,.js .hb-u li{animation:hb-pose .8s var(--doux) both}
+.js .hb-g{animation:hb-pose 1.1s var(--doux) both}
+.js .hb-l{animation:hb-ligne .9s var(--doux) both}
+.js .hb-s{animation-delay:.35s}.js .hb-u li:nth-child(1){animation-delay:.45s}.js .hb-u li:nth-child(2){animation-delay:.55s}.js .hb-u li:nth-child(3){animation-delay:.65s}
+@media (max-aspect-ratio:43/50){
+ .hb{--r:.6;--bas:0;--h:max(420px,calc(100svh - var(--cx) - 150px));--pw:max(100vw,calc(var(--h)*.6));--dy:min(calc((var(--ph) - var(--h))*.5),calc(var(--ph)*.43 - (100vw - 2*var(--m))*.2273 - var(--tt) - 53px));height:auto;padding:calc(var(--h) - 22px) 0 0;background:#1c2a12}
+ .hb-c{bottom:auto;top:calc(var(--dy)*-1);clip-path:inset(var(--dy) 0 calc(var(--ph) - var(--h) - var(--dy)) 0)}
+ .hb::after{inset:0 0 auto;top:calc(var(--h)*.74);height:calc(var(--h)*.26 + 2px);background:linear-gradient(to top,#1c2a12 4%,rgba(28,42,18,.72) 34%,rgba(28,42,18,0));-webkit-mask:none;mask:none}
+ .hb-l{font-size:14px;gap:12px}.hb-l li:nth-child(1){display:none}
+ .hb-g{bottom:auto;top:calc(var(--ph)*.43 - var(--dy));translate:0 -100%;font-size:calc((100vw - 2*var(--m))/3.08);font-stretch:84%;letter-spacing:-.03em}
+ .hb-s{max-width:none;font-size:clamp(1.4rem,5.9vw,2.6rem);line-height:1.12}
+ :lang(de) .hb-s{font-size:clamp(1.15rem,5.9vw,2.6rem);font-stretch:112%;hyphens:manual}
+ .hb-a{order:2;margin-top:14px}.hb-a .b{flex:1 1 40%;padding-inline:12px}
+ .hb-u{order:3;width:auto;margin-block:26px 30px}
+ .hb-u li{border-top:1px solid rgba(255,255,255,.28)}.hb-u li+li{margin:0}.hb-u a{padding-block:13px 15px}.hb-u b{font-size:1.25rem}
+}
+@media (max-width:760px){.h-b{--cx:69px}}
+@media (max-width:379px){.hb-l{font-size:13px;letter-spacing:-.012em;gap:8px}.hb-l li{white-space:nowrap}}
+@media (max-width:345px){.hb-l li:nth-child(3){display:none}}
